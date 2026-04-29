@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Africian diaspora</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amazon+Ember:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Great+Vibes&display=swap');
+    body {
+      font-family: 'Amazon Ember', -apple-system, BlinkMacSystemFont, sans-serif, Montserrat;
+      background: #0F171E;
+      color: #FFFFFF;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #1A242F; }
+    ::-webkit-scrollbar-thumb { background: #00A8E1; border-radius: 10px; }
+
+    /* ========= FIRST NAVIGATION (AMAZON TOP BAR) ========= */
+    .amazon-top-bar {
+      background: #185cb6;
+      padding: 0.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: relative;
+      z-index: 1001;
+      font-family: 'Amazon Ember';
+      font-size: 21px;
+     
+ 
+    
+    }
+    .amazon-logo { font-size: 1.4rem; font-weight: 700; color: white; cursor: pointer; }
+    .amazon-logo span { color: #FEBD69; }
+    .amazon-nav-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .amazon-nav-links a { color: white; text-decoration: none; font-size: 0.8rem; padding: 0.4rem 0.8rem; border-radius: 15px; transition: 0.2s; }
+    .amazon-nav-links a:hover { background: white; color: #131921; }
+    .prime-badge { background: #00A8E1; padding: 0.2rem 0.6rem; border-radius: 4px; }
+    .top-email { display: flex; align-items: center; gap: 0.5rem; background: #1A242F; padding: 0.3rem 0.8rem; border-radius: 20px; }
+    .top-email input { background: transparent; border: none; color: white; width: 130px; outline: none; }
+    .top-email input::placeholder { color: #8c9aa8; }
+    .search-container { display: flex; background: white; border-radius: 30px; overflow: hidden; min-width: 260px; }
+    .search-container input { flex: 1; padding: 0.7rem 1rem; border: none; outline: none; color: #131921; }
+    .search-container button { background: #FEBD69; border: none; padding: 0.7rem 1.5rem; cursor: pointer; font-weight: 700; transition: 0.2s; }
+    .search-container button:hover { background: #ffcd7e; }
+    .cart-icon { position: relative; cursor: pointer; font-size: 1.2rem; color: white; transition: 0.2s; }
+    .cart-icon:hover { color: #FEBD69; }
+    .cart-count { position: absolute; top: -8px; right: -12px; background: #E50914; font-size: 0.65rem; padding: 0px 5px; border-radius: 20px; min-width: 18px; text-align: center; }
+    .top-bar-toggle, .mobile-menu-btn { display: none; background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; }
+
+    /* ========= SECOND NAVIGATION (STICKY WITH SAMPLE LOGO) ========= */
+    .prime-nav {
+      background: #0F171E;
+      border-bottom: 1px solid #1A242F;
+      padding: 0.7rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      position: sticky;
+      font-family: Amazon Ember;
+   
+    bottom:100;
+      z-index: 1000;
+      height:40px;
+      padding-bottom: 70px;
+    
+    
+    }
+    .nav-logo { 
+      display: flex; 
+      align-items: center; 
+      gap: 0.5rem; 
+      text-decoration: none;
+     
+        }
+    .nav-logo-img{
+      padding-bottom: 80px;
+      top:0;
+      bottom: 80px;
+    }
+    
+    /* Sample Logo Image - You can replace this with your own image */
+    .nav-logo-img img {
+      width: 100%;
+      height: 100%;
+         
+         }
+
+      
+          .bar:not(:last-child)::after {
+  content: "|";
+  position: absolute;
+  right: -5px;
+  color: #999;
+   padding: 0 15px;
+  position: relative;
+}
+       
+
+         .subscribe-btn {
+      background: #00A8E1;
+      color: white;
+      border: none;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .subscribe-btn:hover { background: #0088b5; transform: scale(1.02); }
+
+    .prime-logo-text { 
+      font-size: 1.4rem; 
+      font-weight: 800; 
+      background: linear-gradient(135deg, #FFFFFF, #00A8E1); 
+      -webkit-background-clip: text; 
+      background-clip: text; 
+      color: transparent;
+    }
+    .prime-menu { display: flex; gap: 1.5rem; list-style: none;padding-bottom: 80px;margin-right: 200px;  }
+    .prime-menu li a { color: white; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: 0.2s; padding: 0.5rem 0; }
+    .prime-menu li a:hover, .prime-menu li a.active { color: #00A8E1; border-bottom: 2px solid #00A8E1; }
+    .prime-actions { display: flex; gap: 1.5rem; align-items: center;padding-bottom: 80px; }
+    .prime-action a { font-size: 1rem;border-radius: 15px;margin-right:460px;text-decoration: none; cursor: pointer; color: white; transition: 0.2s;background-color: #00A8E1; padding: 10px;}
+    .prime-actions i:hover { color: #00A8E1; }
+    .avatar { width: 32px; height: 32px; background: #00A8E1; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+    @media (max-width: 900px) {
+      .amazon-nav-links { display: none; width: 100%; flex-direction: column; }
+      .amazon-nav-links.show { display: flex; }
+      .top-bar-toggle, .mobile-menu-btn { display: block;padding-bottom: 60px; }
+      .top-email { display: none; }
+      .search-container { order: 1; min-width: 180px; }
+    }
+    @media (max-width: 768px) {
+      .prime-menu { display: none; width: 100%; flex-direction: column; text-align: center; gap: 0.8rem; padding: 1rem 0;background-color: #091521; }
+      .prime-menu.show { display: flex; }
+      .prime-card { width: 220px; }
+      .event-flyer { width: 280px !important; height: 280px !important; }
+      .hero-content h1 { font-size: 1.8rem; }
+    }
+
+    .location-warning { background: #1A242F; padding: 0.5rem 2rem; font-size: 0.75rem; text-align: center; color: #b0c4de; }
+
+    /* ========= HERO SLIDER ========= */
+    .hero-section { margin-bottom: 2rem; position: relative; }
+    .hero-banner { background: linear-gradient(135deg, #1a2a3a, #0F171E); padding: 1rem 2rem; display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; }
+    .hero-text h1 { font-size: 1.8rem;
+      font-family: 'Amazon Ember';
+           font-weight: bold; 
+       transform: translateX(-100px); /* start off-screen */
+  animation: slideIn 1s ease-out forwards;
+    }
+
+@keyframes slidIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+    .hero-text h1 span { color: #00A8E1; }
+    .hero-text h2{
+      left: 600px;
+      position: absolute;
+    }
+ .hero-content h1 {
+font-size: 65px;
+      font-family: 'Amazon Ember';
+
+ }
+ 
+ 
+
+    .hero-tent{
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-weight: 800;
+      font-size: 65px;
+      font-style: Bold;
+      margin-bottom: 80px;
+      margin: 60px;
+      color: #185cb6;
+      text-shadow:0 0 0 5px #000000;
+
+    }
+    .hero-badge { background: #FEBD69;
+       color: #131921;
+        padding: 0.3rem 0.8rem;
+         border-radius: 30px;
+          font-weight: 700;
+           cursor: pointer; 
+          }
+
+    .slider-container { position: relative;
+       width: 100%; 
+       height: 70vh;
+        min-height: 500px;
+         overflow: hidden; 
+        }
+       .fancy{
+        font-size: 70px;
+          font-family:Cinzel;
+            background: linear-gradient(    120deg,    #fff,    #510505,    #fff,    #ffcc00,    #fff  );
+              background-size: 300% 300%; 
+               -webkit-background-clip: text;
+                 -webkit-text-fill-color: transparent; 
+                  animation: glitter 3s linear infinite;}
+                  @keyframes glitter {  0% { background-position: 0% 50%;
+                   } 
+                    100% { background-position: 100% 50%; }}
+
+
+
+        .promotontext{
+          margin-left: 600px;
+          color: #00A8E1;
+          font-size: 55px;
+          margin-bottom: 20px;
+          font-family:sans-serif
+        }
+
+        .heropromo{
+          margin-left:600px;
+          margin-bottom:600px;
+          font-weight:600;
+          width: 200px;
+          font-size:35px;
+          color:#00A8E1;
+
+
+        }
+
+    .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0; transition: opacity 0.8s ease; z-index: 1; }
+    .slide.active { opacity: 1; z-index: 2; }
+    .slide-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, #0F171E 20%, rgba(15,23,30,0.4) 160%, transparent 50%); z-index: 3; pointer-events: none; }
+    .centered-logo { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; width: 380px; z-index: 20; animation: fadeInScale 0.8s ease; }
+    @keyframes fadeInScale { from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+    .centered-logo i { font-size: 5rem; color: #00A8E1; }
+    .centered-logo h2 { font-size: 2.5rem; background: linear-gradient(135deg, #FFFFFF, #00A8E1); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .centered-logo p { font-size: 0.9rem; color: #aaa; letter-spacing: 2px; margin-top: 0.5rem; }
+    .hero-content { position: absolute; bottom: 25%; left: 6%; max-width: 550px; z-index: 4; animation: fadeUp 0.6s ease; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-content h1 { font-size: 2.8rem; margin-bottom: 0.8rem; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+    .hero-content p { font-size: 1rem; color: #ddd; margin-bottom: 1.5rem; line-height: 1.5; }
+    .hero-buttons { display: flex; gap: 1rem; }
+    .btn-primary, .btn-secondary { padding: 0.7rem 1.8rem; border-radius: 6px; font-weight: 700; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 0.9rem; transition: all 0.2s; }
+    .btn-primary { background: #00A8E1; color: white; }
+    .btn-primary:hover { background: #0088b5; transform: scale(1.02); }
+    .btn-secondary { background: rgba(255,255,255,0.15); color: white; backdrop-filter: blur(5px); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.25); transform: scale(1.02); }
+    .hero-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.6); border: none; color: white; width: 45px; height: 80px; cursor: pointer; z-index: 10; font-size: 1.3rem; transition: 0.2s; }
+    .hero-nav:hover { background: #00A8E1; width: 55px; }
+    .hero-nav.prev { left: 0; border-radius: 0 8px 8px 0; }
+    .hero-nav.next { right: 0; border-radius: 8px 0 0 8px; }
+    .hero-bullets { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 20; }
+    .bullet { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.5); cursor: pointer; transition: 0.2s; }
+    .bullet.active { background: #00A8E1; width: 28px; border-radius: 14px; }
+
+    .popup-photo { position: absolute;
+       position: absolute;
+  
+     bottom: 10%;
+      left: 10%;
+      width: 450px;
+      height: 450px;
+      z-index: 10;
+      opacity: 0;
+      transition: all 0.8s cubic-bezier(0.34, 1.2, 0.64, 1);
+      border-radius: 20px;
+      overflow: visible;
+     
+    
+      transform: scale(0.9) translateX(50px);
+      
+     
+      
+           }
+
+    .slide.active .popup-photo { opacity: 1; }
+    .popup-photo img { 
+     width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      margin-top: 100px;
+    
+    
+    }
+    .popup-photo::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(0,168,225,0.2), transparent);
+      pointer-events: none;
+    }
+    @media (max-width: 1200px) {
+      .popup-photo { width: 380px; height: 380px; right: 3%; }
+    }
+    @media (max-width: 900px) {
+      .popup-photo { width: 300px; height: 300px; right: 2%; bottom: 8%; }
+    }
+    @media (max-width: 768px) {
+      .popup-photo { display: none; }
+    }
+
+    .contactus{
+      background-color:#00A8E1; 
+      margin-left:600px;
+      padding:20px;
+      font-family:sans-serif; 
+      color:white;
+      cursor: pointer;
+      border-radius:10px;
+      padding-left:30px;
+      padding-right:30px;
+    }
+
+    .contactus:hover{
+      background-color:white;
+     
+    }
+
+
+
+
+
+
+
+
+    .eventsphotos{
+      position: absolute; top:150px; left:45%;top: 20%; z-index: 19; opacity: 0; transition: 0.6s ease;overflow: visible ;
+    }
+   .eventsphotos img{
+    width: 450px; height: 350px; display:block ;overflow: visible;
+   }
+
+    /* ========= CONTENT ROWS ========= */
+    .rows-container { padding: 0 2rem 2rem 2rem; }
+    .row { margin-bottom: 2.5rem; position: relative; }
+    .row-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1rem; padding-left: 0.2rem; }
+    .row-header h2 { font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .row-header h2 i { color: #00A8E1; font-size: 1.2rem; }
+    .row-header a { color: #00A8E1; font-size: 0.85rem; text-decoration: none; font-weight: 500; cursor: pointer; }
+    
+    .slider-wrapper { position: relative; overflow: visible; }
+    .slider-track {
+      display: flex;
+      gap: 0.8rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 0.5rem;
+      scroll-behavior: smooth;
+    }
+    .slider-track::-webkit-scrollbar { display: none; }
+    
+    .scroll-arrow {
+      position: absolute;
+      top: 45%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.85);
+      border: none;
+      color: white;
+      width: 40px;
+      height: 70px;
+      cursor: pointer;
+      border-radius: 8px;
+      opacity: 0;
+      transition: 0.2s;
+      z-index: 15;
+    }
+    .slider-wrapper:hover .scroll-arrow { opacity: 0.9; }
+    .scroll-arrow.left { left: -10px; }
+    .scroll-arrow.right { right: -10px; }
+    .scroll-arrow:hover { background: #00A8E1; width: 46px; }
+
+    /* ========= PRIME CARD ========= */
+    .prime-card {
+      flex: 0 0 auto;
+      width: 260px;
+      background: #1A242F;
+      border-radius: 10px;
+      overflow: visible;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.2, 0.95, 0.4, 1);
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 1;
+    }
+    .prime-card:hover { transform: scale(1.05); box-shadow: 0 20px 35px rgba(0,0,0,0.5); z-index: 100; }
+    .card-img { position: relative; width: 100%; height: 146px; background-size: cover; background-position: center; border-radius: 10px 10px 0 0; }
+    .live-badge { position: absolute; top: 8px; left: 8px; background: #E50914; padding: 3px 8px; border-radius: 4px; font-size: 0.65rem; font-weight: 700; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
+    .duration-badge { position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); padding: 2px 8px; border-radius: 4px; font-size: 0.65rem; font-weight: 600; }
+    .card-info { padding: 0.7rem; background: #1A242F; border-radius: 0 0 10px 10px; }
+    .card-info h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-info .channel { font-size: 0.7rem; color: #00A8E1; font-weight: 500; }
+    
+    .expanded-details {
+      position: absolute;
+      bottom: 100%;
+      left: 0;
+      right: 0;
+      background: #0F171E;
+      border-radius: 10px 10px 0 0;
+      padding: 10px;
+      margin-bottom: 5px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 101;
+      border-bottom: 2px solid #00A8E1;
+      box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
+      pointer-events: none;
+    }
+    .prime-card:hover .expanded-details {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .exp-title { font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; color: white; }
+    .exp-slug { font-size: 0.55rem; color: #00A8E1; font-family: monospace; margin-bottom: 4px; word-break: break-all; }
+    .exp-desc { font-size: 0.65rem; color: #ccc; margin-bottom: 6px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .exp-meta { display: flex; gap: 8px; font-size: 0.55rem; color: #aaa; margin-bottom: 5px; flex-wrap: wrap; }
+    .exp-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 5px; }
+    .exp-tag { background: #2a2a2a; padding: 2px 6px; border-radius: 10px; font-size: 0.5rem; color: #00A8E1; }
+    
+    .card-hover {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, #0F171E, transparent);
+      padding: 0.7rem;
+      transform: translateY(100%);
+      transition: 0.25s ease;
+      display: flex;
+      gap: 8px;
+      z-index: 15;
+    }
+    .prime-card:hover .card-hover { transform: translateY(0); }
+    .hover-btn { flex: 1; padding: 0.4rem; border-radius: 20px; font-size: 0.7rem; font-weight: 600; border: none; cursor: pointer; transition: 0.2s; }
+    .play-btn { background: #00A8E1; color: white; }
+    .list-btn { background: rgba(255,255,255,0.2); color: white; }
+
+    /* ========= EVENT FLYERS ========= */
+    .event-flyer {
+      flex: 0 0 auto;
+      width: 350px;
+      height: 350px;
+      background: linear-gradient(135deg, #1a2a3a, #0F171E);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(0,168,225,0.3);
+    }
+    .event-flyer:hover { transform: translateY(-8px); box-shadow: 0 20px 35px rgba(0,0,0,0.5); border-color: #00A8E1; }
+    .event-img { width: 100%; height: 220px; background-size: cover; background-position: center; }
+    .event-info { padding: 1rem; text-align: center; }
+    .event-title { font-size: 1.1rem; font-weight: 700; color: #00A8E1; margin-bottom: 0.3rem; }
+    .event-date { font-size: 0.75rem; color: #aaa; display: flex; align-items: center; justify-content: center; gap: 0.3rem; }
+
+    /* ========= MODAL ========= */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0); z-index: 1998; visibility: hidden; transition: 0.3s; }
+    .modal-overlay.active { background: rgba(0,0,0,0.9); visibility: visible; }
+    .modal-card { position: fixed; top: 50%; left: -100%; transform: translateY(-50%); width: 520px; max-width: 90%; background: #0F171E; border-radius: 16px; transition: left 0.4s cubic-bezier(0.2, 0.9, 0.4, 1); border-left: 3px solid #00A8E1; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5); z-index: 1999; }
+    .modal-card.active { left: 2rem; }
+    .modal-close { position: absolute; top: 15px; right: 15px; background: #00A8E1; border: none; color: white; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 1rem; z-index: 10; }
+    .modal-banner { width: 100%; height: 220px; background-size: cover; background-position: center; }
+    .modal-content { padding: 1.5rem; }
+    .modal-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .modal-meta { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.75rem; color: #aaa; margin: 0.5rem 0; }
+    .modal-desc { font-size: 0.85rem; line-height: 1.5; color: #ccc; margin: 1rem 0; }
+    .modal-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+    .modal-tag { background: #2a2a2a; padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.7rem; color: #00A8E1; }
+    .modal-btn { width: 100%; background: #00A8E1; color: white; border: none; padding: 0.8rem; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 1rem; }
+
+    /* ========= CART SIDEBAR ========= */
+    .cart-sidebar { position: fixed; top: 0; right: -400px; width: 380px; height: 100%; background: #0F171E; border-left: 2px solid #00A8E1; z-index: 2000; transition: right 0.3s ease; display: flex; flex-direction: column; }
+    .cart-sidebar.open { right: 0; }
+    .cart-header { padding: 1rem; border-bottom: 1px solid #1A242F; display: flex; justify-content: space-between; align-items: center; }
+    .close-cart { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 1rem; }
+    .cart-item { display: flex; gap: 1rem; padding: 0.8rem; background: #1A242F; border-radius: 8px; margin-bottom: 0.8rem; }
+    .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 6px; }
+    .cart-item-info h4 { font-size: 0.85rem; }
+    .remove-item { background: #E50914; border: none; color: white; padding: 0.2rem 0.6rem; border-radius: 4px; cursor: pointer; }
+    .cart-footer { padding: 1rem; border-top: 1px solid #1A242F; text-align: center; }
+    .checkout-btn { background: #00A8E1; border: none; padding: 0.7rem; width: 100%; border-radius: 8px; cursor: pointer; font-weight: 700; }
+
+    /* ========= FOOTER ========= */
+    .prime-footer { background: #0F171E; border-top: 1px solid #1A242F; padding: 2rem 2rem 1.5rem; margin-top: 2rem; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+    .footer-col h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.5rem; }
+    .footer-col ul li a { color: #8c9aa8; text-decoration: none; font-size: 0.75rem; transition: 0.2s; }
+    .footer-col ul li a:hover { color: #00A8E1; }
+    .social-icons { display: flex; gap: 1rem; margin-top: 1rem; }
+    .social-icons a { width: 32px; height: 32px; background: #1A242F; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; transition: 0.2s; }
+    .social-icons a:hover { background: #00A8E1; transform: translateY(-2px); }
+    .footer-bottom { text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #1A242F; font-size: 0.7rem; color: #8c9aa8; }
+  </style>
+</head>
+<body>
+
+<!-- FIRST NAVIGATION -->
+<div class="amazon-top-bar">
+
+  
+  
+ 
+ 
+  <div class="amazon-nav-links" id="topNavLinks">
+    <a href="#">Tour our studio</a>
+    <a href="#">Shop Here</a>
+  </div>
+</div>
+
+<!-- SECOND NAVIGATION (STICKY WITH SAMPLE LOGO) -->
+<nav class="prime-nav">
+  <div class="nav-logo">
+    <!-- Sample Logo - Replace the src with your logo image URL -->
+    <div class="nav-logo-img">
+      <img src="images\23-removebg-preview.png" alt="Prime Video Logo" style="width:200px; height:auto 0px ">
+    </div>
+  
+    
+  </div>
+  <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+  <ul class="prime-menu" id="primeMenu">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#">LiveTV</a></li>
+    <li><a href="#">News </a></li>
+    <li><a href="#">Audio</a></li>
+    <li><a href="#">Shows</a></li>
+    <li><a href="#">Podcast</a></li>
+    <li><a href="#">Events</a></li>
+
+     </ul>
+      <div class="prime-actions">
+    
+    <button class="subscribe-btn" id="subscribeBtn"><i class="fas fa-bell"></i> Subscribe</button>
+      </div>
+    
+  </div>
+</nav>
+
+<!-- Cart Sidebar -->
+<div id="cartSidebar" class="cart-sidebar"><div class="cart-header"><h3><i class="fas fa-shopping-cart"></i> Your Cart</h3><button class="close-cart" id="closeCartBtn"><i class="fas fa-times"></i></button></div><div class="cart-items" id="cartItemsList"><p style="text-align:center;color:#aaa;">Your cart is empty</p></div><div class="cart-footer"><button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button></div></div>
+
+
+<!-- HERO SECTION -->
+<div class="hero-section">
+  
+  <div class="slider-container" id="heroSlider">
+    <div class="slide active" style="background:#000000;"><div class="centered-logo"><img src="images\African Diaspora Channels Logo (1).jpg"><p>WATCH ANYWHERE. SUBSCRIBE ANYTIME.</p></div></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1585951237318-9ea5e175b891?w=1600')"><div class="slide-overlay"></div><div class="hero-content slide-In"><h1 class="fancy">WE'RE LIVE</h1><h1>LEASED ACCESS</h1><p>News Sports, DJ, Announcements.</p><div class="hero-buttons"><button class="btn-primary"><i class="fas fa-play"></i> Subscribe</button><button class="btn-secondary"><i class="fas fa-plus"></i> Watchlist</button></div></div></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1600')"><div class="slide-overlay"></div><div class="hero-content slide-In"><h1>LIVE TV<br><span class="hero-tent" > CRBC TV</span></h1><p></p><div class="hero-buttons"><button class="btn-primary"><i class="fas fa-play"></i> Watch Live</button><button class="btn-secondary"><i class="fas fa-plus"></i> Watchlist</button></div></div></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1600')"><div class="slide-overlay"></div><div class="hero-content slide-In"><h1><span class="hero-tent" > CRBC RADIO</span><br><span>Club 69 Radio-Live</span></h1><p></p><div class="hero-buttons"><button class="btn-primary"><i class="fas fa-play"></i> Listen Live</button><button class="btn-secondary"><i class="fas fa-plus"></i> Watchlist</button></div></div></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1504608524841-42fe6f032f9b?w=1600')"><div class="slide-overlay"></div><div class="hero-content slide-In"><div class="popup-photo"><img src="images\image (1).jpg" alt="Events"></div></div></div></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1600')"><div class="slide-overlay"></div><div class="hero-content slide-In"><div class="popup-photo"><img src="images\resized_image_350x350.jpg" alt="Events"></div></div></div></div>
+   
+
+   
+    
+  </div></div></div>
+  <button class="hero-nav prev" id="heroPrev"><i class="fas fa-chevron-left"></i></button>
+  <button class="hero-nav next" id="heroNext"><i class="fas fa-chevron-right"></i></button>
+  <div class="hero-bullets" id="heroBullets"></div>
+</div>
+
+<!-- PROGRAMME CARDS CONTAINER -->
+<div class="rows-container" id="appRows"></div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="modal-card" id="modalCard"><button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button><div id="modalContent"></div></div>
+
+<!-- FOOTER -->
+<footer class="prime-footer"><div class="footer-grid"><div class="footer-col"><h4>Get to Know Us</h4><ul><li><a href="#">About Prime Video</a></li><li><a href="#">Careers</a></li></ul></div><div class="footer-col"><h4>Make Money with Us</h4><ul><li><a href="#">Sell on Amazon</a></li><li><a href="#">Become an Affiliate</a></li></ul></div><div class="footer-col"><h4>Amazon Payment Products</h4><ul><li><a href="#">Amazon Business Card</a></li><li><a href="#">Shop with Points</a></li></ul></div><div class="footer-col"><h4>Let Us Help You</h4><ul><li><a href="#">Your Account</a></li><li><a href="#">Help Center</a></li></ul></div><div class="footer-col"><h4>Follow Us</h4><div class="social-icons"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div></div></div><div class="footer-bottom"><p>© 2025 Prime Video | <a href="#">Terms of Use</a> | <a href="#">Privacy Policy</a></p><p>🇺🇸 English (US) | 🇳🇬 Nigerian Naira</p></div></footer>
+
+<script>
+  // ========= PROGRAMME DATA =========
+  const categories = [
+    { name: "Channels", icon: "fa-star", channel: "African Diaspora Channel" },
+    { name: "NEWS ", icon: "fa-circle", channel: "CRBC", live: true },
+    { name: "Trending Now", icon: "fa-chart-line", channel: "Podcasts" },
+    { name: "Radio Live", icon: "fa-fist-raised", channel: "Club 69 radio, CRBC Radio" },
+    { name: "Leased Access", icon: "DJ, News", channel: "African Diaspora Channels" }
+  ];
+  
+  const programmeTitles = [
+    "Secure Ops UK", "VIP Security Protocol", "Crowd Control Excellence", "Global News Network", "Election Headquarters",
+    "Cyber Defense Unit", "Maritime Security", "Airport Protection", "Event Safety Summit", "Crisis Management",
+    "Border Control", "K9 Security Unit", "Surveillance Masters", "Risk Assessment Pro", "Emergency Response",
+    "Executive Protection", "Threat Analysis", "Intelligence Report", "Security Briefing", "Tactical Response",
+    "Morning News Live", "Evening Report", "Weekend Edition", "Special Investigation", "Press Conference"
+  ];
+
+  const allProgrammes = [];
+  for (let i = 0; i < 25; i++) {
+    const categoryIdx = Math.floor(i / 5);
+    const cat = categories[categoryIdx];
+    allProgrammes.push({
+      id: i + 1,
+      title: programmeTitles[i % programmeTitles.length] + (i >= 20 ? ` ${i - 19}` : ''),
+      slug: programmeTitles[i % programmeTitles.length].toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      channel: cat.channel,
+      thumbnail: `https://picsum.photos/id/${80 + i}/400/225`,
+      cover: `https://picsum.photos/id/${80 + i}/800/450`,
+      description: `Professional insights and expert analysis on ${programmeTitles[i % programmeTitles.length]}.`,
+      duration: i % 3 === 0 ? "Live" : `${Math.floor(Math.random() * 3) + 1}h ${Math.floor(Math.random() * 60)}m`,
+      category: cat.name,
+      tags: ["security", "professional", "expert", "analysis"],
+      releaseDate: "2025-05-20",
+      views: `${Math.floor(Math.random() * 50) + 5}K`,
+      likes: Math.floor(Math.random() * 5000) + 100,
+      live: cat.live || false
+    });
+  }
+
+  // ========= EVENT FLYERS =========
+  const events = [
+    { id: 101, title: "Security Expo 2025", date: "July 15, 2025", location: "London, UK", thumbnail:"images/Screenshot_20260425-112158_1.jpg" , description: "Annual security industry exhibition." },
+    { id: 102, title: "Crowd Management Summit", date: "Aug 20, 2025", location: "Manchester, UK", thumbnail: "images/Screenshot_20260425-111947.jpg", description: "Expert panels on crowd safety." },
+    { id: 103, title: "VIP Protection Conference", date: "Sep 5, 2025", location: "Birmingham, UK", thumbnail: "images/Screenshot_20260425-112138_1.jpg", description: "Executive protection forum." },
+    { id: 104, title: "Cybersecurity Forum", date: "Oct 12, 2025", location: "London, UK", thumbnail: "images/Screenshot_20260425-112006.jpg", description: "Latest trends in digital security." }
+  ];
+
+  let cart = [];
+
+  function updateCartUI() {
+    const cartCount = document.getElementById('cartCount');
+    const cartItemsList = document.getElementById('cartItemsList');
+    if (cartCount) cartCount.innerText = cart.length;
+    if (cartItemsList) {
+      if (cart.length === 0) cartItemsList.innerHTML = '<p style="text-align:center;color:#aaa;">Your cart is empty</p>';
+      else cartItemsList.innerHTML = cart.map(item => `<div class="cart-item"><img src="${item.thumbnail}"><div class="cart-item-info"><h4>${item.title}</h4><p>${item.category}</p></div><button class="remove-item" data-id="${item.id}">Remove</button></div>`).join('');
+      document.querySelectorAll('.remove-item').forEach(btn => btn.addEventListener('click', (e) => { const id = parseInt(btn.dataset.id); cart = cart.filter(i => i.id !== id); updateCartUI(); }));
+    }
+  }
+
+  function addToCart(program) { if (!cart.find(i => i.id === program.id)) { cart.push(program); updateCartUI(); alert(`✅ "${program.title}" added to cart`); } else alert('Already in cart'); }
+
+  function openModal(program) {
+    const modal = document.getElementById('modalCard');
+    const overlay = document.getElementById('modalOverlay');
+    const content = document.getElementById('modalContent');
+    content.innerHTML = `<div class="modal-banner" style="background-image:url('${program.cover}')"></div><div class="modal-content"><div class="modal-title">${program.title}</div><div class="modal-meta"><span><i class="far fa-clock"></i> ${program.duration}</span><span><i class="fas fa-eye"></i> ${program.views} views</span><span><i class="fas fa-heart"></i> ${program.likes} likes</span><span><i class="fas fa-tag"></i> ${program.category}</span></div><div class="modal-desc">${program.description}</div><div class="modal-tags">${program.tags.map(t => `<span class="modal-tag">#${t}</span>`).join('')}</div><div class="modal-meta"><span><i class="fas fa-calendar"></i> ${program.releaseDate}</span><span><i class="fas fa-link"></i> ${program.slug}</span></div><button class="modal-btn"><i class="fas fa-play"></i> Watch Now</button></div>`;
+    modal.classList.add('active');
+    overlay.classList.add('active');
+    document.querySelector('.modal-btn').addEventListener('click', () => alert(`🎬 Playing: ${program.title}`));
+  }
+
+  function closeModal() { document.getElementById('modalCard').classList.remove('active'); document.getElementById('modalOverlay').classList.remove('active'); }
+
+  function createPrimeCard(program) {
+    const card = document.createElement('div'); card.className = 'prime-card';
+    const badgeHtml = program.live ? '<div class="live-badge">LIVE</div>' : '';
+    const tagsHtml = program.tags.slice(0, 3).map(t => `<span class="exp-tag">#${t}</span>`).join('');
+    card.innerHTML = `
+      <div class="card-img" style="background-image:url('${program.thumbnail}')">${badgeHtml}<div class="duration-badge"><i class="far fa-clock"></i> ${program.duration}</div></div>
+      <div class="card-info"><h4>${program.title}</h4><div class="channel">${program.channel}</div></div>
+      <div class="expanded-details">
+        <div class="exp-title">${program.title}</div>
+        <div class="exp-slug"><i class="fas fa-link"></i> ${program.slug}</div>
+        <div class="exp-desc">${program.description.substring(0, 80)}...</div>
+        <div class="exp-meta"><span><i class="far fa-clock"></i> ${program.duration}</span><span><i class="fas fa-calendar"></i> ${program.releaseDate}</span><span><i class="fas fa-eye"></i> ${program.views}</span></div>
+        <div class="exp-tags">${tagsHtml}</div>
+      </div>
+      <div class="card-hover"><button class="hover-btn play-btn"><i class="fas fa-play"></i> Play</button><button class="hover-btn list-btn"><i class="fas fa-plus"></i> My List</button></div>
+    `;
+    card.querySelector('.play-btn').addEventListener('click', (e) => { e.stopPropagation(); openModal(program); });
+    card.querySelector('.list-btn').addEventListener('click', (e) => { e.stopPropagation(); addToCart(program); });
+    return card;
+  }
+
+  function createEventCard(event) {
+    const card = document.createElement('div'); card.className = 'event-flyer';
+    card.innerHTML = `<div class="event-img" style="background-image:url('${event.thumbnail}')"></div><div class="event-info"><div class="event-title">${event.title}</div><div class="event-date"><i class="far fa-calendar-alt"></i> ${event.date}</div></div>`;
+    card.addEventListener('click', () => alert(`🎟️ ${event.title}\n📍 ${event.location}\n📅 ${event.date}\n${event.description}`));
+    return card;
+  }
+
+  function createSliderRow(title, icon, items, isEvent = false) {
+    const rowDiv = document.createElement('div'); rowDiv.className = 'row';
+    rowDiv.innerHTML = `<div class="row-header"><h2><i class="fas ${icon}"></i> ${title}</h2><a class="explore-link">See all →</a></div><div class="slider-wrapper"><div class="slider-track"></div><button class="scroll-arrow left"><i class="fas fa-chevron-left"></i></button><button class="scroll-arrow right"><i class="fas fa-chevron-right"></i></button></div>`;
+    const track = rowDiv.querySelector('.slider-track');
+    items.forEach(item => track.appendChild(isEvent ? createEventCard(item) : createPrimeCard(item)));
+    rowDiv.querySelector('.left').addEventListener('click', () => track.scrollBy({ left: -380, behavior: 'smooth' }));
+    rowDiv.querySelector('.right').addEventListener('click', () => track.scrollBy({ left: 380, behavior: 'smooth' }));
+    return rowDiv;
+  }
+
+  function renderAll() {
+    const container = document.getElementById('appRows'); 
+    if (!container) return;
+    container.innerHTML = '';
+    for (let i = 0; i < categories.length; i++) {
+      const sectionProgrammes = allProgrammes.slice(i * 5, (i * 5) + 5);
+      container.appendChild(createSliderRow(categories[i].name, categories[i].icon, sectionProgrammes));
+    }
+    container.appendChild(createSliderRow("Upcoming Events", "fa-ticket-alt", events, true));
+  }
+
+  // ========= HERO SLIDER =========
+  let currentHero = 0;
+  const heroSlides = document.querySelectorAll('.slide');
+  const bulletsDiv = document.getElementById('heroBullets');
+  let heroInterval;
+
+  function initHeroSlider() {
+    if (!bulletsDiv) return;
+    bulletsDiv.innerHTML = '';
+    heroSlides.forEach((_, i) => { 
+      const b = document.createElement('div'); 
+      b.classList.add('bullet'); 
+      if (i === 0) b.classList.add('active'); 
+      b.addEventListener('click', () => { clearInterval(heroInterval); goToHeroSlide(i); startHeroAuto(); }); 
+      bulletsDiv.appendChild(b); 
+    });
+    document.getElementById('heroPrev').addEventListener('click', () => { clearInterval(heroInterval); goToHeroSlide(currentHero - 1); startHeroAuto(); });
+    document.getElementById('heroNext').addEventListener('click', () => { clearInterval(heroInterval); goToHeroSlide(currentHero + 1); startHeroAuto(); });
+    startHeroAuto();
+  }
+
+  function goToHeroSlide(index) { 
+    if (index < 0) index = heroSlides.length - 1;
+    if (index >= heroSlides.length) index = 0;
+    heroSlides.forEach((s, i) => s.classList.toggle('active', i === index)); 
+    document.querySelectorAll('.bullet').forEach((b, i) => b.classList.toggle('active', i === index)); 
+    currentHero = index; 
+  }
+
+  function startHeroAuto() { heroInterval = setInterval(() => goToHeroSlide(currentHero + 1), 6000); }
+
+  // ========= EVENT LISTENERS =========
+  document.getElementById('topBarToggle')?.addEventListener('click', () => document.getElementById('topNavLinks')?.classList.toggle('show'));
+  document.getElementById('mobileMenuBtn')?.addEventListener('click', () => document.getElementById('primeMenu')?.classList.toggle('show'));
+  document.getElementById('closeCartBtn')?.addEventListener('click', () => document.getElementById('cartSidebar')?.classList.remove('open'));
+  document.getElementById('cartIcon')?.addEventListener('click', () => document.getElementById('cartSidebar')?.classList.add('open'));
+  document.getElementById('checkoutBtn')?.addEventListener('click', () => alert(cart.length ? `Checkout with ${cart.length} items` : 'Cart empty'));
+  document.getElementById('modalClose')?.addEventListener('click', closeModal);
+  document.getElementById('modalOverlay')?.addEventListener('click', closeModal);
+  document.getElementById('searchButton')?.addEventListener('click', () => alert('🔍 Search Prime Video library'));
+  document.getElementById('searchIcon')?.addEventListener('click', () => document.getElementById('searchInput')?.focus());
+  document.getElementById('topEmailInput')?.addEventListener('keypress', (e) => { if(e.key === 'Enter' && e.target.value) alert(`📧 Thanks! Updates sent to ${e.target.value}`); });
+  document.querySelectorAll('.explore-link').forEach(link => link.addEventListener('click', () => alert('Explore all content')));
+  document.querySelectorAll('.btn-primary').forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); alert(`▶️ Playing`); }));
+
+  initHeroSlider();
+  renderAll();
+  updateCartUI();
+</script>
+</body>
+</html>
